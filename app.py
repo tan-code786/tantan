@@ -90,7 +90,7 @@ def main():
     new_state = {}
 
     # MULTITHREADING: Run 3 sellers at the exact same time!
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
         # Send all sellers to the worker pool
         futures = {executor.submit(process_seller, seller): seller for seller in sellers}
         
